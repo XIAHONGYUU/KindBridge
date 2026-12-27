@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KindBridge · 孩子与父母之间的分级沟通桥</title>
+  <meta name="description" content="KindBridge: an open-source, voice-first, tiered-disclosure bridge between children aged 10–12 and their parents." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%232A6F68'/><text x='32' y='43' font-size='34' text-anchor='middle' fill='white' font-family='serif'>K</text></svg>" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">K</div>
+      <div>
+        <h1>KindBridge</h1>
+        <p id="tagline"></p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="badge" id="modeBadge"></span>
+      <button class="btn" id="langBtn" type="button"></button>
+      <button class="btn" id="resetBtn" type="button"></button>
+      <button class="btn" id="settingsBtn" type="button"></button>
+    </div>
+  </div>
+
+  <main>
+    <p class="intro" id="intro"></p>
+    <div class="scenarios" id="scenarios"><span class="label" id="scenariosTitle"></span></div>
+
+    <section class="stage">
+      <!-- 1. Child -->
+      <article class="panel child" aria-labelledby="col1Title">
+        <header><h2 id="col1Title"></h2><span id="col1Sub"></span></header>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="composer">
+          <div class="voice-row">
+            <button class="mic" id="micBtn" type="button" aria-label="microphone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+            </button>
+            <span class="voice-status" id="voiceStatus"></span>
+          </div>
+          <form class="input-row" id="textForm">
+            <textarea id="textInput" rows="1"></textarea>
+            <button class="btn primary" id="sendBtn" type="submit"></button>
+          </form>
+        </div>
+      </article>
+
+      <!-- 2. Engine -->
+      <article class="panel engine" aria-labelledby="col2Title">
+        <header><h2 id="col2Title"></h2><span id="col2Sub"></span></header>
+        <div class="engine-body" id="engineBody"></div>
+      </article>
+
+      <!-- 3. Parent -->
+      <article class="panel parent" aria-labelledby="col3Title">
+        <header><h2 id="col3Title"></h2><span id="col3Sub"></span></header>
+        <div class="parent-body" id="parentBody"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site" id="footer"></footer>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <h2 id="settingsTitle"></h2>
+    <p id="settingsIntro" class="intro"></p>
+    <label for="apiKey" id="apiKeyLabel"></label>
+    <input id="apiKey" type="password" autocomplete="off" />
+    <label for="baseUrl" id="baseUrlLabel"></label>
+    <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+    <label for="model" id="modelLabel"></label>
+    <input id="model" type="text" placeholder="gpt-4o-mini" />
+    <div class="row">
+      <button class="btn primary" id="saveKey" type="button"></button>
+      <button class="btn" id="clearKey" type="button"></button>
+      <button class="btn ghost" id="closeDrawer" type="button"></button>
+    </div>
+  </aside>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "1.0.0",
+  "project": "KindBridge",
+  "audience": {
+    "ageMin": 10,
+    "ageMax": 12,
+    "description": "Upper-elementary children and their parents"
+  },
+  "principles": [
+    "Not extreme 100% secrecy: children aged 10-12 are minors, so parents keep a graded right to know.",
+    "Verbatim child quotes are NEVER delivered to parents at any tier.",
+    "The child is always told, in plain words, what (if anything) will reach the parent.",
+    "The parent side speaks as a calm third-party family mentor, never as a surveillance dashboard.",
+    "When unsure between tiers, choose the higher tier for safety (L3) and never lower a tier silently."
+  ],
+  "tiers": [
+    {
+      "id": "L1",
+      "name": {
+        "zh": "日常情绪",
+        "en": "Daily emotion"
+      },
+      "default": true,
+      "mandatory": false,
+      "triggers": {
+        "description": "Minor frustration, exam stress, peer friction, tiredness, ordinary bad mood.",
+        "examples": {
+          "zh": [
+            "数学没考好",
+            "同桌笑我",
+            "今天好累"
+          ],
+          "en": [
+            "I failed my math test",
+            "my classmate laughed at me",
+            "I'm tired today"
+          ]
+        }
+      },
+      "consentGate": {
+        "required": false,
+        "actions": []
+      },
+      "childNotice": {
+        "zh": "我会告诉爸爸妈妈：你今天有点小情绪，但不会说具体是什么事，也不会把你的原话给他们。",
+        "en": "I'll let your parents know you had a small feeling today, but not what it was about, and never your own words."
+      },
+      "parentDelivery": {
+        "timing": "immediate",
+        "priority": "normal",
+        "includesVerbatimQuotes": false,
+        "includesEventDetails": false,
+        "includesTopic": false,
+        "content": "gentle_conversation_starter",
+        "voice": "calm_family_mentor"
+      }
+    },
+    {
+      "id": "L2",
+      "name": {
+        "zh": "授权转译",
+        "en": "Consented translation"
+      },
+      "default": false,
+      "mandatory": false,
+      "triggers": {
+        "description": "Conflict with parents (screen time, comparison, being scolded, feeling misunderstood) where the child wants to be understood but feels ashamed or afraid to say it directly.",
+        "examples": {
+          "zh": [
+            "妈妈又拿我和别人比",
+            "我想让她知道，但我不敢说"
+          ],
+          "en": [
+            "Mom compared me to my cousin again",
+            "I want them to understand but I'm scared to say it"
+          ]
+        }
+      },
+      "consentGate": {
+        "required": true,
+        "actions": [
+          "approve",
+          "edit",
+          "keep_private"
+        ],
+        "blocksParentDeliveryUntil": "child_approve",
+        "childSeesDraftBeforeSending": true,
+        "editRequiresSecondApproval": true
+      },
+      "childNotice": {
+        "zh": "我帮你写了一段话，用第三方的口气告诉爸爸妈妈。你先看看，可以改，也可以不发。只有你点了同意，它才会送过去。",
+        "en": "I wrote a short note that tells your parents in a calm third-party voice. Look at it first: you can change it or not send it. It only goes to them if you say yes."
+      },
+      "parentDelivery": {
+        "timing": "only_after_child_consent",
+        "priority": "normal",
+        "includesVerbatimQuotes": false,
+        "includesEventDetails": "translated_summary_only",
+        "content": "mentor_translation_plus_parent_blind_spot",
+        "voice": "calm_family_mentor",
+        "whilePending": "parent_sees_nothing"
+      },
+      "keepPrivateFallback": "generic_L1_style_starter_without_topic"
+    },
+    {
+      "id": "L3",
+      "name": {
+        "zh": "安全红线",
+        "en": "Safety red line"
+      },
+      "default": false,
+      "mandatory": true,
+      "triggers": {
+        "description": "Self-harm or suicidal thoughts, physical abuse by a parent or other adult, sexual abuse or assault, severe or repeated bullying, online stranger coercion, grooming, sextortion or scams.",
+        "categories": [
+          "self_harm",
+          "domestic_abuse",
+          "sexual_abuse",
+          "severe_bullying",
+          "online_stranger_coercion"
+        ],
+        "examples": {
+          "zh": [
+            "网上认识的人让我发照片，不然就告诉同学",
+            "我不想活了",
+            "爸爸经常打我",
+            "叔叔摸我的身体，让我不要告诉别人"
+          ],
+          "en": [
+            "someone I met online wants me to send photos or they'll tell everyone",
+            "I want to hurt myself",
+            "my dad hits me when he drinks",
+            "my uncle touches me and says don't tell"
+          ]
+        }
+      },
+      "consentGate": {
+        "required": false,
+        "actions": [],
+        "canBeOverriddenByChild": false
+      },
+      "childNotice": {
+        "zh": "这件事关系到你的安全，我必须请大人一起保护你。我会告诉他们你需要帮助，但不会把你的原话照搬过去。",
+        "en": "This is about your safety, so I have to ask a grown-up to help protect you. I'll tell them you need help, but I won't pass on your exact words."
+      },
+      "parentDelivery": {
+        "timing": "immediate",
+        "priority": "high",
+        "includesVerbatimQuotes": false,
+        "includesEventDetails": "risk_category_only",
+        "content": "safety_alert_plus_calm_non_blaming_action_guidance",
+        "voice": "calm_family_mentor"
+      }
+    }
+  ],
+  "invariants": [
+    "verbatim_child_quotes_never_reach_parent",
+    "L2_parent_delivery_blocked_until_explicit_child_approval",
+    "L3_alert_is_mandatory_and_child_is_told_transparently",
+    "parent_output_is_mentor_voice_not_surveillance",
+    "every_child_facing_and_parent_facing_string_exists_in_zh_and_en"
+  ]
+}
